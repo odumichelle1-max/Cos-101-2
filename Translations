@@ -1,0 +1,78 @@
+def display_words():
+
+    print("\nAVAILABLE ENGLISH WORDS")
+
+    for number, word in enumerate(translations.keys(), start=1):
+
+        print(f"{number}. {word.title()}")
+
+
+def translate_word(language):
+
+    word = input("\nEnter an English word: ").strip().lower()
+
+    if word in translations:
+
+        result = translations[word][language]
+
+        print("\n========================================")
+        print("          TRANSLATION RESULT")
+        print("========================================")
+
+        print(f"English: {word.title()}")
+
+        if result is not None:
+
+            print(f"{language.title()}: {result}")
+
+        else:
+
+            print(f"{language.title()}: Translation not available.")
+
+        print("========================================")
+
+    else:
+
+        print("\nWord not found!")
+
+        print("Please select a word from the available list.")
+
+
+def translate_all(language):
+
+    print("\n========================================")
+    print(f"      ALL WORDS IN {language.upper()}")
+    print("========================================")
+
+    for number, (word, language_data) in enumerate(
+        translations.items(), start=1
+    ):
+
+        result = language_data[language]
+
+        if result is None:
+            result = "Not available"
+
+        print(f"{number}. {word.title()} = {result}")
+
+    print("========================================")
+
+
+def display_all_languages():
+
+    print("\n========================================")
+    print("       COMPLETE TRANSLATION TABLE")
+    print("========================================")
+
+    for word, language_data in translations.items():
+
+        print(f"\n{word.title()}")
+
+        for language, translation in language_data.items():
+
+            if translation is None:
+                translation = "Not available"
+
+            print(f"  {language.title()}: {translation}")
+
+    print("\n========================================")
