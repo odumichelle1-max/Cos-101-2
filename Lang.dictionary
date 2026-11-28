@@ -1,0 +1,12 @@
+def main():
+
+    welcome_message()
+
+    language = select_language()
+
+    main_menu(language)
+
+
+if __name__ == "__main__":
+
+    main()
