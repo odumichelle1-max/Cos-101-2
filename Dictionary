@@ -1,0 +1,36 @@
+def welcome_message():
+
+    print("\n========================================")
+    print("   MULTILINGUAL TRANSLATION SYSTEM")
+    print("             VERSION 2")
+    print("========================================")
+    print("English to Five Nigerian Languages")
+    print("Total Words: 20")
+    print("Available Languages: 5")
+    print("========================================")
+
+
+def select_language():
+
+    languages = ["igbo", "hausa", "yoruba", "idoma", "tiv"]
+
+    while True:
+
+        print("\nSELECT YOUR LANGUAGE")
+
+        for number, language in enumerate(languages, start=1):
+            print(f"{number}. {language.title()}")
+
+        choice = input("\nChoose a language (1-5): ").strip()
+
+        if choice in ["1", "2", "3", "4", "5"]:
+
+            selected_language = languages[int(choice) - 1]
+
+            print(f"\nYou selected {selected_language.title()}")
+
+            return selected_language
+
+        else:
+
+            print("Invalid selection! Choose between 1 and 5.")
