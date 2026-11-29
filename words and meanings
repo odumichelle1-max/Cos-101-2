@@ -1,0 +1,51 @@
+def main_menu(language):
+
+    while True:
+
+        print("\n========================================")
+        print("              MAIN MENU")
+        print("========================================")
+
+        print(f"Selected Language: {language.title()}")
+
+        print("1. Translate a word")
+        print("2. View available English words")
+        print("3. Translate all 20 words")
+        print("4. View all language translations")
+        print("5. Change language")
+        print("6. Exit")
+
+        print("========================================")
+
+        choice = input("Select an option (1-6): ").strip()
+
+        if choice == "1":
+
+            translate_word(language)
+
+        elif choice == "2":
+
+            display_words()
+
+        elif choice == "3":
+
+            translate_all(language)
+
+        elif choice == "4":
+
+            display_all_languages()
+
+        elif choice == "5":
+
+            language = select_language()
+
+        elif choice == "6":
+
+            print("\nThank you for using our system!")
+            print("Goodbye!")
+
+            break
+
+        else:
+
+            print("\nInvalid option! Please choose between 1 and 6.")
